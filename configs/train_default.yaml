@@ -1,0 +1,28 @@
+# Hiperparámetros del trial_20 (búsqueda Optuna en RE), usados en los modelos finales de RE, RGN y RGB.
+# Copia completa de Ultralytics: configs/trial_20_args.yaml
+model: yolo11m.pt
+epochs: 150
+patience: 100
+imgsz: 640
+batch: 64              # lote global; en Hefesto se repartió en 8 GPU (device: 0,1,...,7)
+optimizer: AdamW
+lr0: 4.006630580243823e-05
+lrf: 0.4628835433381718
+momentum: 0.9220538038427457
+weight_decay: 0.0003792322647950016
+warmup_epochs: 1
+cos_lr: true
+box: 9.656061563490075
+cls: 1.058840007681389
+dfl: 2.45186193274937
+mosaic: 0.09167934163740084
+close_mosaic: 8
+mixup: 0.2968812660066436
+scale: 0.21506840378904918
+translate: 0.09523693758200433
+fliplr: 0.5
+hsv_h: 0.0             # sin aumentos de color: se protege la firma espectral
+hsv_s: 0.0
+hsv_v: 0.0
+device: 0
+workers: 8

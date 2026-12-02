@@ -1,0 +1,21 @@
+# Datos y artefactos pesados (se obtienen con las instrucciones de data/README.md)
+data/raw/
+data/processed/
+*.tif
+*.tiff
+*.jpg
+*.JPG
+*.png
+!docs/**/*.png
+
+# Corridas y pesos
+runs/
+results/predictions/
+*.pt
+*.onnx
+
+# Entorno
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

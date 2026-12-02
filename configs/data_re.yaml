@@ -1,0 +1,13 @@
+# Plantilla de datos YOLO para la banda Red-Edge (RE).
+# Ajustar las rutas a la ubicación local del MCM DataSet.
+# Clases: 0 Sana, 1 Latente, 2 Manchas, 3 Esporulacion.
+path: data/raw/MCM/RE
+train: images/train
+val: images/valid
+test: images/test
+
+names:
+  0: Sana
+  1: Latente
+  2: Manchas
+  3: Esporulacion

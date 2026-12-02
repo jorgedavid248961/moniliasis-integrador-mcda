@@ -1,0 +1,13 @@
+# Plantilla de datos YOLO para RGB (CocoaMoniliaDataSet, Zenodo 17716661).
+# Se genera con src/dl/experimentos/preparar_dataset_RGB_yolo.py (h0, m1, m2, m3 -> 0-3; se descarta la clase 4).
+# Clases: 0 Sana, 1 Latente, 2 Manchas, 3 Esporulacion.
+path: data/raw/yolo_RGB
+train: images/train
+val: images/valid
+test: images/test
+
+names:
+  0: Sana
+  1: Latente
+  2: Manchas
+  3: Esporulacion

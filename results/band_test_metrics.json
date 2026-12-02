@@ -1,0 +1,56 @@
+{
+  "RGN": {
+    "model": "/home/userdca/jadavidr/Project/scripts_runs/RGN/runs/detect/YOLO_Training/trial_20/weights/best.pt",
+    "data": "/home/userdca/jadavidr/Project/datasets/yolo_RGN/data.yaml",
+    "split": "test",
+    "metrics": {
+      "metrics/precision(B)": 0.8302010478789207,
+      "metrics/recall(B)": 0.8603564645213814,
+      "metrics/mAP50(B)": 0.9115955721124616,
+      "metrics/mAP50-95(B)": 0.8995607830095043,
+      "fitness": 0.8995607830095043
+    },
+    "class_mAP50_95": {
+      "Sana": 0.8237832530899368,
+      "Latente": 0.9404654282765741,
+      "Manchas": 0.8940111213073726,
+      "Esporulacion": 0.9399833293641342
+    }
+  },
+  "RE": {
+    "model": "/home/userdca/jadavidr/Project/scripts_runs/RE/runs/detect/YOLO_Training/trial_20/weights/best.pt",
+    "data": "/home/userdca/jadavidr/Project/datasets/yolo_RE/data.yaml",
+    "split": "test",
+    "metrics": {
+      "metrics/precision(B)": 0.7966194072942162,
+      "metrics/recall(B)": 0.8106898467537922,
+      "metrics/mAP50(B)": 0.8244609885467749,
+      "metrics/mAP50-95(B)": 0.8179211621792402,
+      "fitness": 0.8179211621792402
+    },
+    "class_mAP50_95": {
+      "Sana": 0.882834989460822,
+      "Latente": 0.8784376155453739,
+      "Manchas": 0.7747401069518718,
+      "Esporulacion": 0.7356719367588933
+    }
+  },
+  "RGB": {
+    "model": "/home/userdca/jadavidr/Project/scripts_runs/RGB/runs/detect/YOLO_Training/trial_20/weights/best.pt",
+    "data": "/home/userdca/jadavidr/Project/datasets/yolo_RGB/data.yaml",
+    "split": "test",
+    "metrics": {
+      "metrics/precision(B)": 0.8944142259619258,
+      "metrics/recall(B)": 0.8931203641363004,
+      "metrics/mAP50(B)": 0.9407676213546338,
+      "metrics/mAP50-95(B)": 0.932371219851303,
+      "fitness": 0.932371219851303
+    },
+    "class_mAP50_95": {
+      "Sana": 0.9217968304498193,
+      "Latente": 0.9166016647959012,
+      "Manchas": 0.9443768773168163,
+      "Esporulacion": 0.946709506842675
+    }
+  }
+}

@@ -1,0 +1,7 @@
+serie,corr_climatologia_mensual,valor_anual_serie,valor_anual_ideam,sesgo_pct
+precip_mm_era5,0.967,3967.0,3000.7,32.2
+precip_mm_nasa,0.987,1984.8,3000.7,-33.9
+hr_pct_era5land,0.935,87.3,79.2,10.2
+hr_pct_nasa,0.931,84.8,79.2,7.1
+temp_c_era5land,0.708,25.2,27.7,-9.2
+temp_c_nasa,0.922,25.1,27.7,-9.5

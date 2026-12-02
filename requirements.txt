@@ -1,0 +1,16 @@
+# Aprendizaje profundo
+ultralytics>=8.3
+torch>=2.2
+opencv-python>=4.9
+
+# Datos y análisis
+numpy>=1.26
+pandas>=2.1
+openpyxl>=3.1
+matplotlib>=3.8
+scipy>=1.11
+
+# Series de tiempo
+statsmodels>=0.14
+arch>=6.3
+requests>=2.31
