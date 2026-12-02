@@ -19,6 +19,6 @@ Salidas en `results/stats/`: `resultados.json` (todas las cifras), `patron_estac
 4. **Regresión** estacional + AR(1) + lluvia rezagada, con errores HAC.
 5. **Pronóstico con origen móvil** 2008–2016 (108 meses, un paso adelante) y prueba de Diebold-Mariano frente al modelo sin lluvia y al ingenuo estacional.
 6. **Precio:** retornos logarítmicos, ARCH-LM y GARCH(1,1) con errores t.
-7. **Lluvia:** SARIMA(1,0,0)(1,0,1)₁₂ sobre log(1 + lluvia), con origen móvil 2016–2025 frente a la climatología.
+7. **Lluvia:** SARIMA sobre log(1 + lluvia); orden (1,0,1)(1,0,1)₁₂ elegido por BIC con datos 1972–2015 (`seleccion_sarima.csv`) y origen móvil 2016–2025 frente a la climatología.
 
 Alcance: asociación y capacidad predictiva, no causalidad. La producción es nacional y no mide la incidencia de la enfermedad.

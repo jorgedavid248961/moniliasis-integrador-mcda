@@ -12,6 +12,7 @@ Uso:
     python src/stats/analisis_estadistico.py --datos data/series --out results/stats
 """
 import argparse
+import itertools
 import json
 import warnings
 from pathlib import Path
@@ -42,9 +43,12 @@ def diebold_mariano(e1, e2):
     return float(stat), float(2 * (1 - stats.norm.cdf(abs(stat))))
 
 
-def sarima(serie):
-    """SARIMA(1,0,0)(1,0,1)12 con constante sobre log(1 + lluvia)."""
-    return SARIMAX(serie, order=(1, 0, 0), seasonal_order=(1, 0, 1, 12), trend="c",
+ORDEN, ORDEN_EST = (1, 0, 1), (1, 0, 1, 12)  # elegido por BIC en 1972-2015 (ver seleccion_sarima.csv)
+
+
+def sarima(serie, orden=None, est=None):
+    """SARIMA con constante sobre log(1 + lluvia); por defecto (1,0,1)(1,0,1)12."""
+    return SARIMAX(serie, order=orden or ORDEN, seasonal_order=est or ORDEN_EST, trend="c",
                    enforce_stationarity=False, enforce_invertibility=False).fit(disp=False, maxiter=200)
 
 
@@ -170,6 +174,17 @@ def main():
     s = lluvia.set_index("fecha").precip_mm_ideam.asfreq("MS")
     ls = np.log1p(s)
     test_ini = pd.Timestamp("2016-01-01")
+    # selección del orden por BIC solo con datos previos a la evaluación (sin fuga)
+    sel = []
+    for p_, q_, P_, Q_ in itertools.product([0, 1, 2], [0, 1], [0, 1], [0, 1]):
+        if P_ == 0 and Q_ == 0:
+            continue
+        m = sarima(ls[:test_ini - pd.offsets.MonthBegin(1)], (p_, 0, q_), (P_, 0, Q_, 12))
+        sel.append({"orden": f"({p_},0,{q_})({P_},0,{Q_})12", "aic": m.aic, "bic": m.bic,
+                    "ljungbox12_p": float(acorr_ljungbox(m.resid[25:], lags=[12]).lb_pvalue.iloc[0])})
+    sel = pd.DataFrame(sel).sort_values("bic").round(3)
+    sel.to_csv(out / "seleccion_sarima.csv", index=False)
+    R["sarima_orden_bic"] = sel.iloc[0]["orden"]
     e_sar, e_clim, e_ing = [], [], []
     ajuste = None
     for t in s[test_ini:].index:

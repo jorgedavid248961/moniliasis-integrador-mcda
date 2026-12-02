@@ -39,7 +39,7 @@ Lluvia de la estación del IDEAM en el Aeropuerto Yariguíes (1972–2025), prod
 | ¿Cuánto? | Un mes con lluvia 1 desviación estándar por encima de lo normal se asocia con 2,4 % menos producción 10 meses después (p HAC = 0,023). |
 | ¿Mejora el pronóstico? | Poco: RMSE de 0,230 a 0,227 (−1,4 %), Diebold-Mariano p = 0,11. El modelo estacional sí mejora un 25 % al ingenuo. |
 | ¿El precio tiene volatilidad condicional? | Sí: ARCH-LM p < 0,001; GARCH(1,1)-t con persistencia 0,94; volatilidad mensual de 5,8 % (1993–2022) a 12,7 % (2024–2025). |
-| ¿Se puede pronosticar la lluvia? | El SARIMA no supera a la climatología (RMSE 125 frente a 125 mm, DM p = 0,96). La alerta útil es la anomalía observada, que anticipa el riesgo 9–10 meses. |
+| ¿Se puede pronosticar la lluvia? | El SARIMA no supera a la climatología (RMSE 128 frente a 125 mm, DM p = 0,42). La alerta útil es la anomalía observada, que anticipa el riesgo 9–10 meses. |
 
 ## Estructura del repositorio
 
